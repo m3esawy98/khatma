@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ختمة</title>
+  <meta name="description" content="سجّل أجزاء القرآن اللي قرأتها واعرف عدد ختماتك" />
+  <meta name="theme-color" content="#062a24" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ختمة" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="/icons/favicon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <img src="/icons/icon-192.png" alt="" class="brand-icon" />
+        <h1>ختمة</h1>
+      </div>
+      <button class="icon-btn" id="menuBtn" aria-label="الإعدادات">
+        <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+      </button>
+    </header>
+
+    <section class="hero">
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f7dc8f"/>
+              <stop offset="1" stop-color="#d4a23c"/>
+            </linearGradient>
+          </defs>
+          <circle cx="100" cy="100" r="86" class="ring-bg"/>
+          <circle cx="100" cy="100" r="86" class="ring-fg" id="ringFg"/>
+        </svg>
+        <div class="ring-center">
+          <div class="ring-num"><span id="doneCount">0</span><small>/٣٠</small></div>
+          <div class="ring-label">جزء في الختمة الحالية</div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-num" id="khatmaCount">0</div>
+          <div class="stat-label">ختمة كاملة</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" id="totalJuz">0</div>
+          <div class="stat-label">جزء إجمالي</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" id="streak">0</div>
+          <div class="stat-label">أيام متتالية</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>الختمة رقم <span id="currentKhatmaNo">1</span></h2>
+        <button class="chip" id="nextBtn">سجّل الجزء التالي</button>
+      </div>
+      <p class="hint">اضغط على الجزء عشان تعلّم إنك قرأته</p>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>سجل الختمات</h2></div>
+      <ul class="history" id="history"></ul>
+    </section>
+
+    <footer class="foot">﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾</footer>
+  </div>
+
+  <!-- celebration -->
+  <div class="overlay" id="celebrate" hidden>
+    <div class="modal celebrate">
+      <div class="burst">۞</div>
+      <h3>مبارك! أتممت ختمة</h3>
+      <p>هذه ختمتك رقم <b id="celebrateNo">1</b>. تقبّل الله منك.</p>
+      <p class="dua">اللهم ارحمني بالقرآن، واجعله لي إمامًا ونورًا وهدىً ورحمة</p>
+      <button class="btn primary" id="celebrateOk">ابدأ ختمة جديدة</button>
+    </div>
+  </div>
+
+  <!-- menu -->
+  <div class="overlay" id="menu" hidden>
+    <div class="modal sheet">
+      <h3>الإعدادات</h3>
+      <button class="btn" id="exportBtn">تصدير نسخة احتياطية</button>
+      <label class="btn">
+        استيراد نسخة احتياطية
+        <input type="file" id="importInput" accept="application/json" hidden />
+      </label>
+      <button class="btn" id="setKhatmasBtn">تعديل عدد الختمات السابقة</button>
+      <button class="btn danger" id="resetBtn">مسح كل البيانات</button>
+      <button class="btn ghost" id="menuClose">إغلاق</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
