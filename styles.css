@@ -34,7 +34,7 @@ body {
 .app {
   max-width: 560px;
   margin: 0 auto;
-  padding: calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 28px);
+  padding: calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 28px);
 }
 
 .top { display: flex; align-items: center; justify-content: space-between; }
@@ -49,39 +49,39 @@ body {
 .icon-btn svg { fill: currentColor; }
 
 /* hero */
-.hero { display: flex; flex-direction: column; align-items: center; margin: 22px 0 18px; }
-.ring-wrap { position: relative; width: 236px; height: 236px; }
+.hero { display: flex; flex-direction: column; align-items: center; margin: 8px 0 4px; }
+.ring-wrap { position: relative; width: 150px; height: 150px; }
 .ring { width: 100%; height: 100%; transform: rotate(-90deg); }
-.ring-bg { fill: none; stroke: rgba(255,255,255,.07); stroke-width: 14; }
+.ring-bg { fill: none; stroke: rgba(255,255,255,.07); stroke-width: 12; }
 .ring-fg {
-  fill: none; stroke: url(#g); stroke-width: 14; stroke-linecap: round;
+  fill: none; stroke: url(#g); stroke-width: 12; stroke-linecap: round;
   stroke-dasharray: 540.35; stroke-dashoffset: 540.35;
   transition: stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1);
   filter: drop-shadow(0 0 8px rgba(233,196,106,.45));
 }
 .ring-center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
-.ring-num { direction: ltr; font-size: 58px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
-.ring-num small { font-size: 22px; color: var(--muted); font-weight: 500; }
-.ring-label { color: var(--muted); font-size: 13px; margin-top: 6px; }
+.ring-num { direction: ltr; font-size: 40px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.ring-num small { font-size: 16px; color: var(--muted); font-weight: 500; }
+.ring-label { color: var(--muted); font-size: 11px; margin-top: 4px; }
 
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; margin-top: 20px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; margin-top: 12px; }
 .stat {
   background: var(--card); border: 1px solid var(--card-border); border-radius: 18px;
-  padding: 14px 8px; text-align: center; backdrop-filter: blur(10px);
+  padding: 8px 6px; text-align: center; backdrop-filter: blur(10px);
 }
 .stat:first-child { background: linear-gradient(135deg, rgba(233,196,106,.18), rgba(233,196,106,.05)); border-color: rgba(233,196,106,.3); }
 .stat:first-child .stat-num { color: var(--gold); }
-.stat-num { font-size: 28px; font-weight: 700; }
+.stat-num { font-size: 22px; font-weight: 700; line-height: 1.2; }
 .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
 /* card */
 .card {
   background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius);
-  padding: 18px; margin-top: 14px; backdrop-filter: blur(10px);
+  padding: 14px; margin-top: 12px; backdrop-filter: blur(10px);
 }
 .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .card h2 { font-size: 18px; margin: 0; }
-.hint { color: var(--muted); font-size: 13px; margin: 6px 0 14px; }
+.hint { color: var(--muted); font-size: 12px; margin: 4px 0 10px; }
 
 .chip {
   border: none; border-radius: 999px; padding: 9px 14px; font: inherit; font-size: 13px; font-weight: 600;
@@ -92,7 +92,7 @@ body {
 
 .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 .juz {
-  position: relative; min-width: 0; aspect-ratio: 1 / 1.08; border-radius: 16px; cursor: pointer;
+  position: relative; min-width: 0; aspect-ratio: 1 / 0.95; border-radius: 16px; cursor: pointer;
   border: 1px solid var(--card-border); background: rgba(255,255,255,.03); color: var(--text);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   font: inherit; padding: 4px; transition: transform .15s, background .25s, border-color .25s;
@@ -168,4 +168,22 @@ body {
 @media (min-width: 600px) {
   .overlay { align-items: center; }
   .modal { border-radius: 26px; }
+}
+
+/* شاشات قصيرة زي iPhone SE */
+@media (max-height: 720px) {
+  .brand h1 { font-size: 24px; }
+  .brand-icon, .icon-btn { width: 34px; height: 34px; }
+  .hero { flex-direction: row; gap: 12px; margin: 6px 0 0; }
+  .ring-wrap { width: 112px; height: 112px; flex-shrink: 0; }
+  .ring-num { font-size: 30px; }
+  .ring-num small { font-size: 13px; }
+  .ring-label { display: none; }
+  .stats { grid-template-columns: 1fr; gap: 6px; margin-top: 0; }
+  .stat { display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; }
+  .stat-num { font-size: 18px; }
+  .stat-label { margin: 0; }
+  .juz { aspect-ratio: 1 / 0.85; }
+  .juz .n { font-size: 17px; }
+  .hint { display: none; }
 }
